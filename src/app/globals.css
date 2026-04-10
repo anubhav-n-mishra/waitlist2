@@ -1,13 +1,17 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --ink: #0d0d0d;
+  --paper: #f7f5f0;
+  --white: #ffffff;
+  --accent: #1a1a2e;
+  --equity-green: #1d9e75;
+  --capital-blue: #185fa5;
+  --highlight-amber: #ef9f27;
+  --neutral-700: #3d3d3a;
+  --neutral-500: #888780;
+  --neutral-300: #b4b2a9;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --shadow-soft: 0 10px 35px rgba(13, 13, 13, 0.08);
+  --shadow-hover: 0 22px 60px rgba(13, 13, 13, 0.18);
 }
 
 html {
@@ -24,11 +28,24 @@ body {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(29, 158, 117, 0.09), transparent 32%),
+    radial-gradient(circle at 92% 78%, rgba(239, 159, 39, 0.09), transparent 34%),
+    linear-gradient(132deg, #fdfbf6 0%, #f7f5f0 42%, #f2efe8 100%);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), "Times New Roman", serif;
+  letter-spacing: 0.015em;
 }
 
 * {
@@ -42,8 +59,13 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
